@@ -33,6 +33,8 @@ from backend.skills.write_skill import WriteSkill
 from backend.skills.exec_skill import ExecSkill
 from backend.skills.web_search_skill import WebSearchSkill
 from backend.skills.express_skill import ExpressSkill
+from backend.skills.notify_skill import NotifySkill
+from backend.skills.telegram_chat_skill import TelegramChatSkill
 from backend.api.chat import router as chat_router, set_agent
 from backend.api.skills import router as skills_router
 from backend.api.onboarding import router as onboarding_router
@@ -107,6 +109,8 @@ async def lifespan(app: FastAPI):
         searxng_url=config.web_search.searxng_url,
     ))
     skills.register(ExpressSkill(personality.state))
+    skills.register(NotifySkill())
+    skills.register(TelegramChatSkill())
 
     # Migrate custom skills from backend/skills/custom/ to workspace/skills/
     workspace_skills = Path(config.workspace.path) / "skills"

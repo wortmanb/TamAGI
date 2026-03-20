@@ -166,3 +166,25 @@ orchestrator:
   #   max_tokens: 1024
   #   timeout: 120
   #   num_ctx: 8192                 # smaller context for subagents
+
+# ── Telegram Integration ──────────────────────
+# Send notifications and have conversations via Telegram.
+# Get a Bot Token from @BotFather on Telegram.
+# The Chat ID is auto-discovered when you first message your bot.
+telegram:
+  # Enable/disable Telegram integration
+  enabled: false
+
+  # Bot Token from @BotFather (format: 123456789:ABCdef...)
+  bot_token: ""
+
+  # Chat ID (auto-discovered on first use, or set manually)
+  # For groups: include the leading minus sign (e.g., "-123456789")
+  chat_id: ""
+
+  # Seconds between polls for incoming messages (telegram_chat skill)
+  # Set to 0 to disable polling (push-only mode)
+  poll_interval: 30
+
+  # Last processed update ID (for persistence across restarts)
+  last_update_id: 0

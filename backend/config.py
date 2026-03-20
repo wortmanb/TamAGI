@@ -126,6 +126,15 @@ class OrchestratorConfig(BaseModel):
     subagent_llm: LLMConfig | None = None
 
 
+class TelegramConfig(BaseModel):
+    """Telegram notification configuration."""
+    bot_token: str = ""  # Telegram Bot Token from @BotFather
+    chat_id: str = ""    # Telegram Chat ID (auto-discovered after setup)
+    enabled: bool = False  # Enable Telegram notifications
+    poll_interval: int = 30  # Seconds between polls for messages (0 = disabled)
+    last_update_id: int = 0  # Last processed update ID for polling
+
+
 class AuthConfig(BaseModel):
     # Set enabled: true in config.yaml to enforce login.
     # Zero impact when false — all routes remain open as before.
@@ -150,6 +159,7 @@ class TamAGIConfig(BaseModel):
     agent: AgentConfig = Field(default_factory=AgentConfig)
     auth: AuthConfig = Field(default_factory=AuthConfig)
     orchestrator: OrchestratorConfig = Field(default_factory=OrchestratorConfig)
+    telegram: TelegramConfig = Field(default_factory=TelegramConfig)
 
 
 def load_config(config_path: str | Path | None = None) -> TamAGIConfig:
@@ -188,8 +198,8 @@ def load_config(config_path: str | Path | None = None) -> TamAGIConfig:
             # Coerce port/interval to int, enabled to bool
             if key == "port" or key == "interval_minutes":
                 value = int(value)
-            if key == "enabled":
-                value = value.lower() in ("true", "1", "yes")
+            elif key == "enabled":
+                value = str(value).lower() in ("true", "1", "yes")
             raw[section][key] = value
 
     return TamAGIConfig(**raw)
